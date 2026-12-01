@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.smart.platform</groupId>
+        <artifactId>nexsphere-server</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>nexsphere-member</artifactId>
+    <packaging>jar</packaging>
+    <name>nexsphere-member</name>
+    <description>会员储值卡模块 - 会员管理、余额充值、消费扣费、积分体系</description>
+    <dependencies>
+        <!-- 公共工具模块 -->
+        <dependency>
+            <groupId>com.smart.platform</groupId>
+            <artifactId>nexsphere-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- 系统模块（字典、策略、基础框架） -->
+        <dependency>
+            <groupId>com.smart.platform</groupId>
+            <artifactId>nexsphere-system</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+</project>

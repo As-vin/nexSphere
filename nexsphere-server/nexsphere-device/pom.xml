@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.smart.platform</groupId>
+        <artifactId>nexsphere-server</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>nexsphere-device</artifactId>
+    <packaging>jar</packaging>
+    <name>nexsphere-device</name>
+    <description>设备中心模块 - 移动终端/空间智控/音视频/外设的统一管理能力中心，支持后续抽离为独立硬件中台服务</description>
+    <dependencies>
+        <!-- 公共工具模块 -->
+        <dependency>
+            <groupId>com.smart.platform</groupId>
+            <artifactId>nexsphere-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- 系统模块（字典、策略、基础框架、异常体系） -->
+        <dependency>
+            <groupId>com.smart.platform</groupId>
+            <artifactId>nexsphere-system</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- Spring WebSocket 用于设备实时事件通道 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+    </dependencies>
+</project>

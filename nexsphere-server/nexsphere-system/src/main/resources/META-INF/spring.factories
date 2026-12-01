@@ -1,0 +1,7 @@
+# 自动配置（Spring Boot 2.x 兼容）
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.smart.platform.system.config.MybatisPlusConfig,\
+com.smart.platform.system.config.JacksonConfig,\
+com.smart.platform.system.config.GlobalExceptionHandler,\
+com.smart.platform.system.config.WebLogFilter,\
+com.smart.platform.system.aspect.IdempotentAspect

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.smart.platform</groupId>
+        <artifactId>nexsphere-server</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>nexsphere-openapi</artifactId>
+    <packaging>jar</packaging>
+    <name>nexsphere-openapi</name>
+    <description>开放接口模块 - 统一对接外部第三方服务（支付、短信、物联网、微信等）</description>
+
+    <dependencies>
+        <!-- 公共工具模块 -->
+        <dependency>
+            <groupId>com.smart.platform</groupId>
+            <artifactId>nexsphere-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- 系统模块 -->
+        <dependency>
+            <groupId>com.smart.platform</groupId>
+            <artifactId>nexsphere-system</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Spring Boot Web -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Hutool -->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,41 @@
+# ============================================
+# 智慧空间综合运营平台 - 应用配置文件 (application.yml)
+# ============================================
+# 说明：
+#   - 数据库、Redis 等核心连接配置已迁移至 bootstrap-dev.yml（需激活 dev profile）
+#   - 本文件存放业务层配置（MP、日志、Server 等）
+#   - 生产环境可通过挂载外部 bootstrap.yml 实现配置分离
+# ============================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# ---------- MyBatis Plus 配置 ----------
+mybatis-plus:
+  configuration:
+    # 开启 SQL 日志输出到控制台（开发环境）
+    # 生产环境建议关闭，改用 p6spy 或日志文件记录
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰自动映射（国产数据库同样适用）
+    map-underscore-to-camel-case: true
+    # 缓存开启
+    cache-enabled: true
+  global-config:
+    db-config:
+      # 逻辑删除字段名
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      # 全局主键类型：雪花算法
+      id-type: assign_id
+  # Mapper XML 扫描路径（若后续需要复杂SQL）
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# ---------- 日志配置 ----------
+logging:
+  config: classpath:logback.xml
+  level:
+    root: INFO
+    com.smart.platform: DEBUG

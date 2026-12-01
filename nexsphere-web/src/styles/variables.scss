@@ -1,0 +1,687 @@
+/**
+ * NexSphere Theme Engine 2.0
+ *
+ * 完整的视觉系统变量定义，支持一键全站换肤。
+ * 变量体系涵盖：品牌色、功能色、背景层级、文字层级、边框、阴影、
+ * 图表色系、渐变、圆角、动效风格、光晕特效等。
+ *
+ * 切换机制：通过修改 document.documentElement 的 data-theme 属性实现
+ * 所有变量禁止在组件中写死，必须使用 var(--xxx) 引用
+ */
+
+// ============================================
+// 通用：布局与动效（所有主题共享）
+// ============================================
+:root {
+  --sidebar-width: 220px;
+  --header-height: 60px;
+  --transition-base: all 0.3s ease;
+
+  /* 统一布局尺寸规范 —— 顶部工具栏 / 新增按钮 / 列表区域 */
+  --toolbar-height: 52px;
+  --toolbar-padding: 16px 20px;
+  --toolbar-margin-bottom: 16px;
+  --add-btn-height: 32px;
+  --list-area-padding: 16px;
+  --list-area-margin-top: 0px;
+}
+
+// ============================================
+// 主题1：北欧冰川（Nordic Ice）
+// 风格：极简 / 安静科技 / Apple Tesla Stripe
+// 默认主题
+// OKLCH 主色相 H=250°（蓝调）
+// ============================================
+:root,
+[data-theme="nordic"] {
+  /* 品牌色 */
+  --color-primary: oklch(70% 0.15 250);
+  --color-primary-light: oklch(78% 0.12 250);
+  --color-primary-rgb: 111, 168, 255;
+  --color-secondary: oklch(92% 0.04 250);
+  --color-accent: oklch(90% 0.07 195);
+
+  /* 功能色 —— 统一感知亮度规范 */
+  --color-success: oklch(65% 0.16 160);
+  --color-warning: oklch(75% 0.15 85);
+  --color-danger: oklch(58% 0.18 25);
+  --color-info: oklch(72% 0.10 250);
+
+  /* 背景层级 */
+  --bg-page: oklch(97% 0.01 250);
+  --bg-page-gradient: none;
+  --bg-container: oklch(100% 0 0);
+  --bg-card: oklch(100% 0 0);
+  --bg-hover: oklch(from var(--color-primary) l c h / 0.06);
+  --bg-active: oklch(from var(--color-primary) l c h / 0.12);
+  --bg-overlay: oklch(20% 0.03 250 / 0.3);
+
+  /* 文字层级 —— 统一亮度阶梯: 18/40/62/74/82 */
+  --text-primary: oklch(18% 0.03 250);
+  --text-regular: oklch(40% 0.03 250);
+  --text-secondary: oklch(62% 0.04 250);
+  --text-placeholder: oklch(74% 0.03 250);
+  --text-muted: oklch(82% 0.02 250);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-primary) l c h / 0.12);
+  --border-color-light: oklch(from var(--color-primary) l c h / 0.06);
+  --border-glow: oklch(from var(--color-primary) l c h / 0.2);
+
+  /* 阴影 */
+  --shadow-card: 0 5px 20px oklch(from var(--color-primary) l c h / 0.08);
+  --shadow-modal: 0 12px 40px oklch(from var(--color-primary) l c h / 0.1);
+  --shadow-glow: 0 0 15px oklch(from var(--color-primary) l c h / 0.18);
+
+  /* 图表色系 */
+  --chart-1: oklch(70% 0.15 250);
+  --chart-2: oklch(90% 0.07 195);
+  --chart-3: oklch(72% 0.10 250);
+  --chart-4: oklch(65% 0.16 160);
+  --chart-5: oklch(75% 0.15 85);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(70% 0.15 250), oklch(90% 0.07 195));
+  --gradient-accent: linear-gradient(135deg, oklch(92% 0.04 250), oklch(95% 0.03 250));
+
+  /* 圆角 */
+  --radius-base: 8px;
+  --radius-card: 16px;
+  --radius-button: 6px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 12px oklch(from var(--color-primary) l c h / 0.2);
+  --glow-accent: 0 0 12px oklch(90% 0.07 195 / 0.25);
+  --backdrop-blur: 20px;
+  --neon-glow: none;
+  --neon-glow-strong: none;
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-accent);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
+
+// ============================================
+// 主题2：星河紫境（Galaxy Purple）
+// 风格：AI / 数字员工 / 未来梦幻
+// OKLCH 主色相 H=280°（紫调）
+// ============================================
+[data-theme="galaxy"] {
+  /* 品牌色 */
+  --color-primary: oklch(58% 0.24 280);
+  --color-primary-light: oklch(66% 0.20 280);
+  --color-primary-rgb: 123, 97, 255;
+  --color-secondary: oklch(72% 0.18 280);
+  --color-accent: oklch(80% 0.14 215);
+
+  /* 功能色 —— 统一感知亮度规范 */
+  --color-success: oklch(65% 0.16 160);
+  --color-warning: oklch(75% 0.15 85);
+  --color-danger: oklch(58% 0.18 25);
+  --color-info: oklch(72% 0.10 280);
+
+  /* 背景层级 */
+  --bg-page: linear-gradient(135deg, oklch(95% 0.03 280), oklch(95% 0.03 210));
+  --bg-page-gradient: linear-gradient(135deg, oklch(95% 0.03 280), oklch(95% 0.03 210));
+  --bg-container: oklch(100% 0 0 / 0.6);
+  --bg-card: oklch(100% 0 0 / 0.72);
+  --bg-hover: oklch(from var(--color-primary) l c h / 0.08);
+  --bg-active: oklch(from var(--color-primary) l c h / 0.14);
+  --bg-overlay: oklch(25% 0.06 280 / 0.35);
+
+  /* 文字层级 —— 统一亮度阶梯: 18/40/62/74/82 */
+  --text-primary: oklch(18% 0.05 280);
+  --text-regular: oklch(40% 0.05 280);
+  --text-secondary: oklch(62% 0.05 280);
+  --text-placeholder: oklch(74% 0.04 280);
+  --text-muted: oklch(82% 0.03 280);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-primary) l c h / 0.15);
+  --border-color-light: oklch(from var(--color-primary) l c h / 0.08);
+  --border-glow: oklch(from var(--color-primary) l c h / 0.25);
+
+  /* 阴影 */
+  --shadow-card: 0 0 40px oklch(from var(--color-primary) l c h / 0.15);
+  --shadow-modal: 0 0 56px oklch(from var(--color-primary) l c h / 0.2);
+  --shadow-glow: 0 0 30px oklch(from var(--color-primary) l c h / 0.25);
+
+  /* 图表色系 */
+  --chart-1: oklch(58% 0.24 280);
+  --chart-2: oklch(80% 0.14 215);
+  --chart-3: oklch(72% 0.18 280);
+  --chart-4: oklch(65% 0.16 160);
+  --chart-5: oklch(75% 0.15 85);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(58% 0.24 280), oklch(80% 0.14 215));
+  --gradient-accent: linear-gradient(135deg, oklch(72% 0.18 280), oklch(85% 0.10 280));
+
+  /* 圆角 */
+  --radius-base: 14px;
+  --radius-card: 24px;
+  --radius-button: 10px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 25px oklch(from var(--color-primary) l c h / 0.3);
+  --glow-accent: 0 0 25px oklch(80% 0.14 215 / 0.3);
+  --backdrop-blur: 32px;
+  --neon-glow: 0 0 15px oklch(from var(--color-primary) l c h / 0.3);
+  --neon-glow-strong: 0 0 30px oklch(from var(--color-primary) l c h / 0.35), 0 0 60px oklch(80% 0.14 215 / 0.2);
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-secondary);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
+
+// ============================================
+// 主题3：樱花幻境（Sakura Dream）
+// 风格：少女感 / 温柔艺术 / 粉蓝渐变
+// OKLCH 主色相 H=350°（粉调）
+// ============================================
+[data-theme="sakura"] {
+  /* 品牌色 */
+  --color-primary: oklch(75% 0.18 350);
+  --color-primary-light: oklch(83% 0.15 350);
+  --color-primary-rgb: 255, 159, 200;
+  --color-secondary: oklch(88% 0.10 350);
+  --color-accent: oklch(68% 0.15 265);
+
+  /* 功能色 —— 统一感知亮度规范 */
+  --color-success: oklch(65% 0.16 160);
+  --color-warning: oklch(75% 0.15 85);
+  --color-danger: oklch(58% 0.18 25);
+  --color-info: oklch(72% 0.10 265);
+
+  /* 背景层级 */
+  --bg-page: linear-gradient(135deg, oklch(95% 0.03 350), oklch(95% 0.03 265));
+  --bg-page-gradient: linear-gradient(135deg, oklch(95% 0.03 350), oklch(95% 0.03 265));
+  --bg-container: oklch(100% 0 0 / 0.55);
+  --bg-card: oklch(100% 0 0 / 0.65);
+  --bg-hover: oklch(from var(--color-primary) l c h / 0.1);
+  --bg-active: oklch(from var(--color-primary) l c h / 0.16);
+  --bg-overlay: oklch(35% 0.05 350 / 0.3);
+
+  /* 文字层级 —— 统一亮度阶梯: 20/40/62/74/82 */
+  --text-primary: oklch(20% 0.04 350);
+  --text-regular: oklch(40% 0.04 350);
+  --text-secondary: oklch(62% 0.04 350);
+  --text-placeholder: oklch(74% 0.03 350);
+  --text-muted: oklch(82% 0.03 350);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-primary) l c h / 0.2);
+  --border-color-light: oklch(from var(--color-primary) l c h / 0.1);
+  --border-glow: oklch(from var(--color-primary) l c h / 0.3);
+
+  /* 阴影 */
+  --shadow-card: 0 12px 40px oklch(from var(--color-primary) l c h / 0.15);
+  --shadow-modal: 0 20px 56px oklch(from var(--color-primary) l c h / 0.18);
+  --shadow-glow: 0 0 25px oklch(from var(--color-primary) l c h / 0.25);
+
+  /* 图表色系 */
+  --chart-1: oklch(75% 0.18 350);
+  --chart-2: oklch(68% 0.15 265);
+  --chart-3: oklch(88% 0.10 350);
+  --chart-4: oklch(85% 0.08 195);
+  --chart-5: oklch(88% 0.10 95);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(75% 0.18 350), oklch(68% 0.15 265));
+  --gradient-accent: linear-gradient(135deg, oklch(88% 0.10 350), oklch(95% 0.03 350));
+
+  /* 圆角 */
+  --radius-base: 16px;
+  --radius-card: 28px;
+  --radius-button: 12px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 20px oklch(from var(--color-primary) l c h / 0.3);
+  --glow-accent: 0 0 20px oklch(68% 0.15 265 / 0.25);
+  --backdrop-blur: 40px;
+  --neon-glow: none;
+  --neon-glow-strong: none;
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-accent);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
+
+// ============================================
+// 主题4：极光森林（Aurora Green）
+// 风格：增长 / 生命力 / 生态平台
+// OKLCH 主色相 H=160°（绿调）
+// ============================================
+[data-theme="aurora"] {
+  /* 品牌色 */
+  --color-primary: oklch(70% 0.20 160);
+  --color-primary-light: oklch(78% 0.17 160);
+  --color-primary-rgb: 0, 196, 140;
+  --color-secondary: oklch(88% 0.14 160);
+  --color-accent: oklch(93% 0.16 120);
+
+  /* 功能色 —— 统一感知亮度规范（success 与 primary 区分：L 65% vs 70%） */
+  --color-success: oklch(65% 0.16 160);
+  --color-warning: oklch(75% 0.15 85);
+  --color-danger: oklch(58% 0.18 25);
+  --color-info: oklch(72% 0.10 195);
+
+  /* 背景层级 */
+  --bg-page: oklch(97% 0.02 160);
+  --bg-page-gradient: none;
+  --bg-container: oklch(100% 0 0);
+  --bg-card: oklch(100% 0 0);
+  --bg-hover: oklch(from var(--color-primary) l c h / 0.06);
+  --bg-active: oklch(from var(--color-primary) l c h / 0.12);
+  --bg-overlay: oklch(20% 0.05 160 / 0.3);
+
+  /* 文字层级 —— 统一亮度阶梯: 20/42/63/74/82 */
+  --text-primary: oklch(20% 0.05 160);
+  --text-regular: oklch(42% 0.05 160);
+  --text-secondary: oklch(63% 0.05 160);
+  --text-placeholder: oklch(74% 0.04 160);
+  --text-muted: oklch(82% 0.03 160);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-primary) l c h / 0.12);
+  --border-color-light: oklch(from var(--color-primary) l c h / 0.06);
+  --border-glow: oklch(from var(--color-primary) l c h / 0.2);
+
+  /* 阴影 */
+  --shadow-card: 0 6px 24px oklch(from var(--color-primary) l c h / 0.08);
+  --shadow-modal: 0 14px 44px oklch(from var(--color-primary) l c h / 0.1);
+  --shadow-glow: 0 0 15px oklch(from var(--color-primary) l c h / 0.2);
+
+  /* 图表色系 */
+  --chart-1: oklch(70% 0.20 160);
+  --chart-2: oklch(88% 0.14 160);
+  --chart-3: oklch(93% 0.16 120);
+  --chart-4: oklch(72% 0.10 195);
+  --chart-5: oklch(75% 0.15 85);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(70% 0.20 160), oklch(88% 0.14 160));
+  --gradient-accent: linear-gradient(135deg, oklch(93% 0.16 120), oklch(95% 0.10 120));
+
+  /* 圆角 */
+  --radius-base: 10px;
+  --radius-card: 20px;
+  --radius-button: 8px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 15px oklch(from var(--color-primary) l c h / 0.25);
+  --glow-accent: 0 0 15px oklch(93% 0.16 120 / 0.3);
+  --backdrop-blur: 24px;
+  --neon-glow: none;
+  --neon-glow-strong: none;
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-secondary);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
+
+// ============================================
+// 主题5：香槟金曜（Champagne Luxury）
+// 风格：奢华 / 尊贵 / 财富 / 董事长驾驶舱
+// OKLCH 主色相 H=80°（金调）
+// ============================================
+[data-theme="champagne"] {
+  /* 品牌色 */
+  --color-primary: oklch(70% 0.12 80);
+  --color-primary-light: oklch(78% 0.10 80);
+  --color-primary-rgb: 200, 169, 107;
+  --color-secondary: oklch(90% 0.08 80);
+  --color-accent: oklch(85% 0.10 80);
+
+  /* 功能色 —— 统一感知亮度规范 */
+  --color-success: oklch(65% 0.16 160);
+  --color-warning: oklch(75% 0.15 85);
+  --color-danger: oklch(58% 0.18 25);
+  --color-info: oklch(72% 0.10 80);
+
+  /* 背景层级 */
+  --bg-page: oklch(96% 0.02 80);
+  --bg-page-gradient: none;
+  --bg-container: oklch(98% 0.01 80);
+  --bg-card: oklch(100% 0 0);
+  --bg-hover: oklch(from var(--color-primary) l c h / 0.06);
+  --bg-active: oklch(from var(--color-primary) l c h / 0.12);
+  --bg-overlay: oklch(25% 0.04 80 / 0.35);
+
+  /* 文字层级 —— 统一亮度阶梯: 18/40/62/74/82（暖调修正） */
+  --text-primary: oklch(18% 0.03 80);
+  --text-regular: oklch(40% 0.04 80);
+  --text-secondary: oklch(62% 0.04 80);
+  --text-placeholder: oklch(74% 0.03 80);
+  --text-muted: oklch(82% 0.03 80);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-primary) l c h / 0.15);
+  --border-color-light: oklch(from var(--color-primary) l c h / 0.08);
+  --border-glow: oklch(from var(--color-primary) l c h / 0.25);
+
+  /* 阴影 */
+  --shadow-card: 0 10px 30px oklch(from var(--color-primary) l c h / 0.12);
+  --shadow-modal: 0 18px 50px oklch(from var(--color-primary) l c h / 0.15);
+  --shadow-glow: 0 0 20px oklch(from var(--color-primary) l c h / 0.2);
+
+  /* 图表色系 */
+  --chart-1: oklch(70% 0.12 80);
+  --chart-2: oklch(90% 0.08 80);
+  --chart-3: oklch(65% 0.16 160);
+  --chart-4: oklch(75% 0.15 85);
+  --chart-5: oklch(72% 0.10 80);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(70% 0.12 80), oklch(90% 0.08 80));
+  --gradient-accent: linear-gradient(135deg, oklch(90% 0.08 80), oklch(95% 0.03 80));
+
+  /* 圆角 */
+  --radius-base: 10px;
+  --radius-card: 18px;
+  --radius-button: 8px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 18px oklch(from var(--color-primary) l c h / 0.25);
+  --glow-accent: 0 0 18px oklch(90% 0.08 80 / 0.3);
+  --backdrop-blur: 24px;
+  --neon-glow: none;
+  --neon-glow-strong: none;
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-secondary);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
+
+// ============================================
+// 主题6：赛博霓虹（Cyber Neon）
+// 风格：AI控制中心 / 全息投影 / 赛博朋克
+// OKLCH 主色相 H=300°（紫调霓虹）
+// ============================================
+[data-theme="cyber"] {
+  /* 品牌色 */
+  --color-primary: oklch(58% 0.25 300);
+  --color-primary-light: oklch(66% 0.22 300);
+  --color-primary-rgb: 168, 85, 247;
+  --color-secondary: oklch(82% 0.18 215);
+  --color-accent: oklch(65% 0.25 340);
+
+  /* 功能色 —— 深色主题适当提亮 */
+  --color-success: oklch(75% 0.18 160);
+  --color-warning: oklch(82% 0.17 85);
+  --color-danger: oklch(65% 0.20 25);
+  --color-info: oklch(72% 0.12 195);
+
+  /* 背景层级 */
+  --bg-page: linear-gradient(135deg, oklch(15% 0.05 280), oklch(20% 0.08 260), oklch(24% 0.08 255));
+  --bg-page-gradient: linear-gradient(135deg, oklch(15% 0.05 280), oklch(20% 0.08 260), oklch(24% 0.08 255));
+  --bg-container: oklch(18% 0.06 260 / 0.85);
+  --bg-card: oklch(22% 0.07 255 / 0.65);
+  --bg-hover: oklch(from var(--color-secondary) l c h / 0.08);
+  --bg-active: oklch(from var(--color-secondary) l c h / 0.14);
+  --bg-overlay: oklch(10% 0.05 260 / 0.6);
+
+  /* 文字层级 —— 深色主题亮度阶梯: 100/88/65/50/40 */
+  --text-primary: oklch(100% 0 0);
+  --text-regular: oklch(88% 0.05 280);
+  --text-secondary: oklch(65% 0.07 280);
+  --text-placeholder: oklch(50% 0.06 280);
+  --text-muted: oklch(40% 0.05 280);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-secondary) l c h / 0.15);
+  --border-color-light: oklch(from var(--color-secondary) l c h / 0.08);
+  --border-glow: oklch(from var(--color-secondary) l c h / 0.3);
+
+  /* 阴影 */
+  --shadow-card: 0 0 30px oklch(from var(--color-secondary) l c h / 0.08);
+  --shadow-modal: 0 0 40px oklch(from var(--color-secondary) l c h / 0.12);
+  --shadow-glow: 0 0 30px oklch(from var(--color-secondary) l c h / 0.25);
+
+  /* 图表色系 */
+  --chart-1: oklch(82% 0.18 215);
+  --chart-2: oklch(58% 0.25 300);
+  --chart-3: oklch(65% 0.25 340);
+  --chart-4: oklch(75% 0.18 160);
+  --chart-5: oklch(82% 0.17 85);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(58% 0.25 300), oklch(82% 0.18 215));
+  --gradient-accent: linear-gradient(135deg, oklch(58% 0.25 300 / 0.3), oklch(82% 0.18 215 / 0.3));
+
+  /* 圆角 */
+  --radius-base: 8px;
+  --radius-card: 16px;
+  --radius-button: 6px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 20px oklch(from var(--color-primary) l c h / 0.4);
+  --glow-accent: 0 0 25px oklch(from var(--color-secondary) l c h / 0.35);
+  --backdrop-blur: 30px;
+  --neon-glow: 0 0 15px oklch(from var(--color-secondary) l c h / 0.4);
+  --neon-glow-strong: 0 0 25px oklch(from var(--color-secondary) l c h / 0.5), 0 0 50px oklch(from var(--color-primary) l c h / 0.3);
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-secondary);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
+
+// ============================================
+// 主题7：深海潜航（Abyss Deep）
+// 风格：深海探索 / 荧光生物 / 神秘科技
+// 特点：极大圆角、强霓虹发光、深海渐变、荧光青主色
+// OKLCH 主色相 H=180°（青调）
+// ============================================
+[data-theme="abyss"] {
+  /* 品牌色 */
+  --color-primary: oklch(85% 0.20 180);
+  --color-primary-light: oklch(90% 0.17 180);
+  --color-primary-rgb: 0, 245, 212;
+  --color-secondary: oklch(58% 0.22 300);
+  --color-accent: oklch(55% 0.15 240);
+
+  /* 功能色 —— 深色主题适当提亮（success 与 primary 区分） */
+  --color-success: oklch(75% 0.18 160);
+  --color-warning: oklch(82% 0.16 85);
+  --color-danger: oklch(65% 0.20 340);
+  --color-info: oklch(72% 0.12 240);
+
+  /* 背景层级 */
+  --bg-page: linear-gradient(135deg, oklch(8% 0.06 240), oklch(15% 0.08 240), oklch(22% 0.10 240));
+  --bg-page-gradient: linear-gradient(135deg, oklch(8% 0.06 240), oklch(15% 0.08 240), oklch(22% 0.10 240));
+  --bg-container: oklch(10% 0.06 240 / 0.85);
+  --bg-card: oklch(15% 0.07 240 / 0.7);
+  --bg-hover: oklch(from var(--color-primary) l c h / 0.08);
+  --bg-active: oklch(from var(--color-primary) l c h / 0.14);
+  --bg-overlay: oklch(5% 0.05 240 / 0.65);
+
+  /* 文字层级 —— 深色主题亮度阶梯: 100/90/65/52/42 */
+  --text-primary: oklch(100% 0 0);
+  --text-regular: oklch(90% 0.05 190);
+  --text-secondary: oklch(65% 0.08 190);
+  --text-placeholder: oklch(52% 0.07 190);
+  --text-muted: oklch(42% 0.06 190);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-primary) l c h / 0.15);
+  --border-color-light: oklch(from var(--color-primary) l c h / 0.08);
+  --border-glow: oklch(from var(--color-primary) l c h / 0.35);
+
+  /* 阴影 */
+  --shadow-card: 0 0 40px oklch(from var(--color-primary) l c h / 0.1);
+  --shadow-modal: 0 0 60px oklch(from var(--color-primary) l c h / 0.15);
+  --shadow-glow: 0 0 40px oklch(from var(--color-primary) l c h / 0.3);
+
+  /* 图表色系 */
+  --chart-1: oklch(85% 0.20 180);
+  --chart-2: oklch(58% 0.22 300);
+  --chart-3: oklch(72% 0.12 240);
+  --chart-4: oklch(65% 0.20 340);
+  --chart-5: oklch(82% 0.16 85);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(85% 0.20 180), oklch(58% 0.22 300));
+  --gradient-accent: linear-gradient(135deg, oklch(85% 0.20 180 / 0.25), oklch(58% 0.22 300 / 0.25));
+
+  /* 圆角 */
+  --radius-base: 32px;
+  --radius-card: 48px;
+  --radius-button: 24px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 30px oklch(from var(--color-primary) l c h / 0.4);
+  --glow-accent: 0 0 30px oklch(from var(--color-secondary) l c h / 0.35);
+  --backdrop-blur: 40px;
+  --neon-glow: 0 0 20px oklch(from var(--color-primary) l c h / 0.5);
+  --neon-glow-strong: 0 0 40px oklch(from var(--color-primary) l c h / 0.6), 0 0 80px oklch(from var(--color-secondary) l c h / 0.3);
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-secondary);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
+
+// ============================================
+// 主题8：画境流年（Gallery Memory）
+// 风格：温暖相册 / 胶片记忆 / 陶土暖调
+// 特点：极大圆角、暖米白背景、低饱和陶土赭石主色、像翻阅老照片
+// OKLCH 主色相 H=25°（陶土红 / 赭石色），与香槟金曜 H=80° 明显区分
+// ============================================
+[data-theme="macaron"] {
+  /* 品牌色 */
+  --color-primary: oklch(68% 0.14 25);
+  --color-primary-light: oklch(76% 0.12 25);
+  --color-primary-rgb: 200, 120, 95;
+  --color-secondary: oklch(82% 0.10 35);
+  --color-accent: oklch(85% 0.08 50);
+
+  /* 功能色 —— 偏暖调胶片风格 */
+  --color-success: oklch(65% 0.14 145);
+  --color-warning: oklch(75% 0.12 75);
+  --color-danger: oklch(58% 0.16 25);
+  --color-info: oklch(70% 0.10 200);
+
+  /* 背景层级 */
+  --bg-page: oklch(95% 0.01 45);
+  --bg-page-gradient: none;
+  --bg-container: oklch(100% 0 0);
+  --bg-card: oklch(100% 0 0);
+  --bg-hover: oklch(from var(--color-primary) l c h / 0.08);
+  --bg-active: oklch(from var(--color-primary) l c h / 0.14);
+  --bg-overlay: oklch(25% 0.03 45 / 0.3);
+
+  /* 文字层级 —— 统一亮度阶梯 */
+  --text-primary: oklch(20% 0.03 45);
+  --text-regular: oklch(40% 0.03 45);
+  --text-secondary: oklch(60% 0.04 45);
+  --text-placeholder: oklch(75% 0.03 45);
+  --text-muted: oklch(83% 0.02 45);
+
+  /* 边框 */
+  --border-color: oklch(from var(--color-primary) l c h / 0.15);
+  --border-color-light: oklch(from var(--color-primary) l c h / 0.08);
+  --border-glow: oklch(from var(--color-primary) l c h / 0.25);
+
+  /* 阴影 */
+  --shadow-card: 0 8px 32px oklch(from var(--color-primary) l c h / 0.1);
+  --shadow-modal: 0 16px 48px oklch(from var(--color-primary) l c h / 0.12);
+  --shadow-glow: 0 0 20px oklch(from var(--color-primary) l c h / 0.2);
+
+  /* 图表色系 —— 胶片暖调五色 */
+  --chart-1: oklch(68% 0.14 25);
+  --chart-2: oklch(78% 0.10 35);
+  --chart-3: oklch(85% 0.08 50);
+  --chart-4: oklch(70% 0.10 200);
+  --chart-5: oklch(75% 0.12 75);
+
+  /* 渐变 */
+  --gradient-primary: linear-gradient(135deg, oklch(68% 0.14 25), oklch(82% 0.10 35));
+  --gradient-accent: linear-gradient(135deg, oklch(82% 0.10 35), oklch(90% 0.05 50));
+
+  /* 圆角 —— 极大圆角营造相册翻阅感 */
+  --radius-base: 20px;
+  --radius-card: 32px;
+  --radius-button: 16px;
+
+  /* 光晕特效 */
+  --glow-primary: 0 0 16px oklch(from var(--color-primary) l c h / 0.25);
+  --glow-accent: 0 0 16px oklch(85% 0.08 50 / 0.3);
+  --backdrop-blur: 40px;
+  --neon-glow: none;
+  --neon-glow-strong: none;
+
+  /* 兼容映射 */
+  --accent-blue: var(--color-primary);
+  --accent-purple: var(--color-secondary);
+  --accent-green: var(--color-success);
+  --accent-orange: var(--color-warning);
+  --accent-red: var(--color-danger);
+  --accent-rgb: var(--color-primary-rgb);
+  --bg-primary: var(--bg-page);
+  --bg-secondary: var(--bg-container);
+  --glass-bg: var(--bg-card);
+  --glass-border: var(--border-color);
+  --glass-shadow: var(--shadow-card);
+}
